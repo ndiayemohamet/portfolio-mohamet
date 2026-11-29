@@ -22,7 +22,7 @@ nav.querySelectorAll('a').forEach(link => {
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // ==========================================================
-// Validation + envoi du formulaire de contact (PHP)
+// Validation + envoi du formulaire de contact (Formspree)
 // ==========================================================
 const form = document.getElementById('contactForm');
 const statusEl = document.getElementById('formStatus');
@@ -74,18 +74,18 @@ form.addEventListener('submit', async (e) => {
   submitBtn.textContent = 'Envoi en cours...';
 
   try {
-    const response = await fetch('php/contact.php', {
+    const response = await fetch('https://formspree.io/f/xrpqwzlk', {
       method: 'POST',
       body: formData,
+      headers: { 'Accept': 'application/json' },
     });
-    const result = await response.json();
 
-    if (result.success) {
+    if (response.ok) {
       statusEl.textContent = 'Message envoyé avec succès. Merci !';
       statusEl.classList.add('success');
       form.reset();
     } else {
-      statusEl.textContent = result.message || 'Une erreur est survenue.';
+      statusEl.textContent = 'Une erreur est survenue. Réessayez plus tard.';
       statusEl.classList.add('error');
     }
   } catch (err) {
